@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>How Toxic Are You? – League of Legends Test</title>
+    <title>How Toxic Are You? - League of Legends Test</title>
     <style>
       body {
         font-family: Arial, sans-serif;
@@ -148,23 +148,22 @@
         let img = "";
 
         if (score <= 5) {
-          tier = "🌸 Pure Support Main – Saint Level";
+          tier = "Pure Support Main - Saint Level";
         } else if (score <= 15) {
-          tier = "😅 Slightly Toxic – Yasuo Player Energy";
+          tier = "Slightly Toxic - Yasuo Player Energy";
         } else if (score <= 30) {
-          tier = "🔥 Problematic – Rengar One-Trick Vibes";
+          tier = "Problematic - Rengar One-Trick Vibes";
         } else if (score <= 45) {
-          tier = "💀 Extremely Toxic – Classic LoL Player";
+          tier = "Extremely Toxic - Classic LoL Player";
         } else {
-          tier =
-            "☠️ PERMA-BANNED ENERGY – You Are The Reason Riot Made /muteall";
+          tier = "PERMA-BANNED ENERGY - You Are The Reason Riot Made /muteall";
         }
 
         document.getElementById("quizBox").innerHTML = `
     <h2>Your Toxicity Score:</h2>
     <h1>${score}/50</h1>
     <h2>${tier}</h2>
-    <p>Refresh to try again 😈</p>
+    <p>Refresh to try again!</p>
   `;
       }
 
