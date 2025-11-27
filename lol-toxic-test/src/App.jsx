@@ -1,4 +1,3 @@
-import "./App.css";
 // App.jsx
 import React, { useState } from "react";
 
@@ -77,30 +76,30 @@ const questions = [
 const results = [
   {
     max: 5,
-    title: "� Pure Support Main – Saint Level,
+    title: "🌸 Pure Support Main – Saint Level",
     img: "https://i.imgur.com/yzg1d7H.png",
-  ,
+  },
   {
     max: 15,
-    title: "� Slightly Toxic – Yasuo Player Energy,
+    title: "😅 Slightly Toxic – Yasuo Player Energy",
     img: "https://i.imgur.com/O9pIv6t.png",
-  ,
+  },
   {
     max: 30,
-    title: "� Problematic – Rengar One-Trick Vibes,
+    title: "🔥 Problematic – Rengar One-Trick Vibes",
     img: "https://i.imgur.com/7s6fLwJ.png",
-  ,
+  },
   {
     max: 45,
-    title: "� Extremely Toxic – Classic LoL Player,
+    title: "💀 Extremely Toxic – Classic LoL Player",
     img: "https://i.imgur.com/3h5n4bY.png",
-  ,
+  },
   {
     max: 50,
     title: "☠️ PERMA-BANNED ENERGY – You Are The Reason Riot Made /muteall",
     img: "https://i.imgur.com/3h5n4bY.png",
   },
-;
+];
 
 export default function App() {
   const [answers, setAnswers] = useState(Array(questions.length).fill(null));
@@ -153,7 +152,7 @@ export default function App() {
                     backgroundColor: answers[i] === 1 ? "#f7c843" : "#eee",
                   }}
                 >
-                  Yes �
+                  Yes 😈
                 </button>
                 <button
                   onClick={() => handleChange(i, 0)}
@@ -161,10 +160,10 @@ export default function App() {
                     backgroundColor: answers[i] === 0 ? "#f7c843" : "#eee",
                   }}
                 >
-                  No �
+                  No 😇
                 </button>
               </div>
-            �
+            ))}
           </div>
           <button
             onClick={handleSubmit}
@@ -177,7 +176,7 @@ export default function App() {
             Submit Quiz
           </button>
         </div>
-       : (
+      ) : (
         <div>
           <h2>
             Your Toxicity Score: {score} / {questions.length}
@@ -188,7 +187,9 @@ export default function App() {
             alt="Result"
             style={{ marginTop: 20, borderRadius: 10, maxWidth: 300 }}
           />
-          <p style={{ marginTop: 15 }}>Refresh to try again �</p>
+          <p style={{ marginTop: 15 }}>Refresh to try again 😈</p>
         </div>
+      )}
     </div>
-       }
+  );
+}
