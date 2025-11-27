@@ -2,8 +2,173 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>How Toxic Are You? – League of Legends Test</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: #fff;
+        text-align: center;
+        padding: 40px;
+      }
+      h1 {
+        color: #f7c843;
+      }
+      .box {
+        max-width: 650px;
+        background: #1a1a1a;
+        padding: 25px;
+        border-radius: 12px;
+        margin: auto;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+      }
+      button {
+        background: #f7c843;
+        border: none;
+        color: #000;
+        padding: 12px 22px;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        margin: 10px;
+      }
+      button:hover {
+        background: #e6b037;
+      }
+      img {
+        max-width: 240px;
+        border-radius: 10px;
+        margin-top: 20px;
+      }
+    </style>
   </head>
-  <body></body>
+  <body>
+    <h1>How Toxic Are You? – LoL Edition</h1>
+    <div class="box" id="quizBox">
+      <h2 id="question"></h2>
+      <button onclick="answer(1)">Yes</button>
+      <button onclick="answer(0)">No</button>
+    </div>
+
+    <script>
+      const questions = [
+        // 1. Ping Spam
+        "Spam-pinged '?' on your jungler after dying?",
+        "Pinged 'on my way' but ghosted?",
+        "Spam-pinged a teammate's ability?",
+        "Pinged stolen CS with '?'",
+        "Ping-spammed during a teamfight?",
+
+        // 2. Chat Flaming & Blaming
+        "Typed 'jg diff' to blame jungler?",
+        "Said 'uninstall' to a teammate?",
+        "Called someone a 'feeder' publicly?",
+        "Typed 'ez' mid‑game?",
+        "Blamed support for 'no vision'?",
+
+        // 3. Early FF/FF Spam
+        "Typed 'gg' at 5 minutes?",
+        "Spammed '/ff' at 15 min?",
+        "Begged 'surrender now' early?",
+        "Said 'ff bot diff'?",
+        "Voted yes on every early FF?",
+
+        // 4. Rage Quitting & AFK
+        "Left after dying 3x?",
+        "Went AFK in fountain?",
+        "DC'd loading screen?",
+        "Quit champ select on bad picks?",
+        "Stayed AFK after tilting?",
+
+        // 5. Inting & Griefing
+        "Intentionally fed under tower?",
+        "Stole jungler camps?",
+        "Ran it down mid?",
+        "Bought troll items?",
+        "KS'd then fed back kills?",
+
+        // 6. BM & Taunting
+        "Spam-emoted /d on enemies?",
+        "Laugh-spammed over kills?",
+        "Typed 'ez' post-game?",
+        "Dance-emoted in enemy face?",
+        "BM'd with question mark emote?",
+
+        // 7. Dodging & Smurfing
+        "Dodged bad enemy picks?",
+        "Smurfed to stomp low elo?",
+        "Dodged 3+ queues in a row?",
+        "Made smurfs for one-tricks?",
+        "Boosted a friend?",
+
+        // 8. Post-Game Abuse
+        "Reported whole team after loss?",
+        "Typed 'uninstall all' in lobby?",
+        "Mass-reported one player?",
+        "Left negative OP.GG review?",
+        "Blocked everyone post-tilt?",
+
+        // 9. Voice Chat Toxicity
+        "Yelled slurs in VC?",
+        "Rage-screamed at teammates?",
+        "Mic-spammed music?",
+        "Threatened IRL?",
+        "Called out accents/race?",
+
+        // 10. Slurs & Extreme Hate
+        "Used racial slurs?",
+        "Dropped homophobic slurs?",
+        "Said 'kys' or suicide bait?",
+        "Threatened doxxing?",
+        "Got chat-banned repeatedly?",
+      ];
+
+      let index = 0;
+      let score = 0;
+
+      function showQuestion() {
+        document.getElementById("question").innerText = `(${index + 1}/50) ${
+          questions[index]
+        }`;
+      }
+
+      function answer(val) {
+        score += val;
+        index++;
+
+        if (index < questions.length) {
+          showQuestion();
+        } else {
+          showResult();
+        }
+      }
+
+      function showResult() {
+        let tier = "";
+        let img = "";
+
+        if (score <= 5) {
+          tier = "🌸 Pure Support Main – Saint Level";
+        } else if (score <= 15) {
+          tier = "😅 Slightly Toxic – Yasuo Player Energy";
+        } else if (score <= 30) {
+          tier = "🔥 Problematic – Rengar One-Trick Vibes";
+        } else if (score <= 45) {
+          tier = "💀 Extremely Toxic – Classic LoL Player";
+        } else {
+          tier =
+            "☠️ PERMA-BANNED ENERGY – You Are The Reason Riot Made /muteall";
+        }
+
+        document.getElementById("quizBox").innerHTML = `
+    <h2>Your Toxicity Score:</h2>
+    <h1>${score}/50</h1>
+    <h2>${tier}</h2>
+    <p>Refresh to try again 😈</p>
+  `;
+      }
+
+      showQuestion();
+    </script>
+  </body>
 </html>
