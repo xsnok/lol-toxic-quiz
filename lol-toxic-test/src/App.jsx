@@ -1,4 +1,3 @@
-// App.jsx
 import React, { useState } from "react";
 
 const questions = [
@@ -76,44 +75,44 @@ const questions = [
 const results = [
   {
     max: 5,
-    title: "🌸 Pure Support Main – Saint Level",
+    title: "Pure Support Main – Saint Level",
     img: "https://i.imgur.com/yzg1d7H.png",
   },
   {
     max: 15,
-    title: "😅 Slightly Toxic – Yasuo Player Energy",
+    title: "Slightly Toxic – Yasuo Player Energy",
     img: "https://i.imgur.com/O9pIv6t.png",
   },
   {
     max: 30,
-    title: "🔥 Problematic – Rengar One-Trick Vibes",
+    title: "Problematic – Rengar One-Trick Vibes",
     img: "https://i.imgur.com/7s6fLwJ.png",
   },
   {
     max: 45,
-    title: "💀 Extremely Toxic – Classic LoL Player",
+    title: "Extremely Toxic – Classic LoL Player",
     img: "https://i.imgur.com/3h5n4bY.png",
   },
   {
     max: 50,
-    title: "☠️ PERMA-BANNED ENERGY – You Are The Reason Riot Made /muteall",
+    title: "PERMA-BANNED ENERGY – You Are The Reason Riot Made /muteall",
     img: "https://i.imgur.com/3h5n4bY.png",
   },
 ];
 
 export default function App() {
-  const [answers, setAnswers] = useState(Array(questions.length).fill(null));
+  const [answers, setAnswers] = useState(Array(questions.length).fill(false));
   const [submitted, setSubmitted] = useState(false);
 
-  const handleChange = (index, value) => {
+  const handleChange = (index) => {
     const newAnswers = [...answers];
-    newAnswers[index] = value;
+    newAnswers[index] = !newAnswers[index];
     setAnswers(newAnswers);
   };
 
   const handleSubmit = () => setSubmitted(true);
 
-  const score = answers.reduce((acc, val) => acc + (val === 1 ? 1 : 0), 0);
+  const score = answers.reduce((acc, val) => acc + (val ? 1 : 0), 0);
   const result =
     results.find((r) => score <= r.max) || results[results.length - 1];
 
@@ -122,8 +121,8 @@ export default function App() {
       style={{
         maxWidth: 800,
         margin: "20px auto",
-        textAlign: "center",
         fontFamily: "Arial",
+        textAlign: "center",
       }}
     >
       <h1>How Toxic Are You? – LoL Edition</h1>
@@ -141,27 +140,16 @@ export default function App() {
             }}
           >
             {questions.map((q, i) => (
-              <div key={i} style={{ marginBottom: "15px" }}>
-                <p style={{ marginBottom: "5px" }}>
+              <div key={i} style={{ marginBottom: "12px" }}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={answers[i]}
+                    onChange={() => handleChange(i)}
+                    style={{ marginRight: "10px" }}
+                  />
                   {i + 1}. {q}
-                </p>
-                <button
-                  onClick={() => handleChange(i, 1)}
-                  style={{
-                    marginRight: "5px",
-                    backgroundColor: answers[i] === 1 ? "#f7c843" : "#eee",
-                  }}
-                >
-                  Yes 😈
-                </button>
-                <button
-                  onClick={() => handleChange(i, 0)}
-                  style={{
-                    backgroundColor: answers[i] === 0 ? "#f7c843" : "#eee",
-                  }}
-                >
-                  No 😇
-                </button>
+                </label>
               </div>
             ))}
           </div>
@@ -187,7 +175,7 @@ export default function App() {
             alt="Result"
             style={{ marginTop: 20, borderRadius: 10, maxWidth: 300 }}
           />
-          <p style={{ marginTop: 15 }}>Refresh to try again 😈</p>
+          <p style={{ marginTop: 15 }}>Refresh to try again</p>
         </div>
       )}
     </div>
