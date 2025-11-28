@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import "./App.css"; // Import CSS file
 
 const questions = [
   // 1. Ping Spam
@@ -117,65 +118,42 @@ export default function App() {
     results.find((r) => score <= r.max) || results[results.length - 1];
 
   return (
-    <div
-      style={{
-        maxWidth: 800,
-        margin: "20px auto",
-        fontFamily: "Arial",
-        textAlign: "center",
-      }}
-    >
+    <div className="app-container">
       <h1>How Toxic Are You? – LoL Edition</h1>
 
       {!submitted ? (
         <div>
-          <div
-            style={{
-              textAlign: "left",
-              maxHeight: "70vh",
-              overflowY: "scroll",
-              padding: "10px",
-              border: "1px solid #ccc",
-              borderRadius: "10px",
-            }}
-          >
+          <div className="question-box">
             {questions.map((q, i) => (
-              <div key={i} style={{ marginBottom: "12px" }}>
+              <div key={i} className="question-item">
                 <label>
                   <input
                     type="checkbox"
                     checked={answers[i]}
                     onChange={() => handleChange(i)}
-                    style={{ marginRight: "10px" }}
                   />
                   {i + 1}. {q}
                 </label>
               </div>
             ))}
           </div>
-          <button
-            onClick={handleSubmit}
-            style={{
-              marginTop: "20px",
-              padding: "12px 25px",
-              fontSize: "18px",
-            }}
-          >
+          <button className="submit-btn" onClick={handleSubmit}>
             Submit Quiz
           </button>
         </div>
       ) : (
-        <div>
+        <div className="result-box">
           <h2>
             Your Toxicity Score: {score} / {questions.length}
           </h2>
           <h2>{result.title}</h2>
-          <img
-            src={result.img}
-            alt="Result"
-            style={{ marginTop: 20, borderRadius: 10, maxWidth: 300 }}
-          />
-          <p style={{ marginTop: 15 }}>Refresh to try again</p>
+          <img src={result.img} alt="Result" />
+          <button
+            className="refresh-btn"
+            onClick={() => window.location.reload()}
+          >
+            Try Again
+          </button>
         </div>
       )}
     </div>
