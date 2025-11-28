@@ -7,70 +7,60 @@ import img4 from "./assets/4.jpg";
 import img5 from "./assets/5.jpg";
 
 const questions = [
-  // 1. Ping Spam
   "Spam-pinged '?' on your jungler after dying?",
   "Pinged 'on my way' but ghosted?",
   "Spam-pinged a teammate's ability?",
   "Pinged stolen CS with '?'",
   "Ping-spammed during a teamfight?",
 
-  // 2. Chat Flaming & Blaming
   "Typed 'jg diff' to blame jungler?",
   "Said 'uninstall' to a teammate?",
   "Called someone a 'feeder' publicly?",
   "Typed 'ez' mid‑game?",
   "Blamed support for 'no vision'?",
 
-  // 3. Early FF/FF Spam
   "Typed 'gg' at 5 minutes?",
   "Spammed '/ff' at 15 min?",
   "Begged 'surrender now' early?",
   "Said 'ff bot diff'?",
   "Voted yes on every early FF?",
 
-  // 4. Rage Quitting & AFK
   "Left after dying 3x?",
   "Went AFK in fountain?",
   "DC'd loading screen?",
   "Quit champ select on bad picks?",
   "Stayed AFK after tilting?",
 
-  // 5. Inting & Griefing
   "Intentionally fed under tower?",
   "Stole jungler camps?",
   "Ran it down mid?",
   "Bought troll items?",
   "KS'd then fed back kills?",
 
-  // 6. BM & Taunting
   "Spam-emoted /d on enemies?",
   "Laugh-spammed over kills?",
   "Typed 'ez' post-game?",
   "Dance-emoted in enemy face?",
   "BM'd with question mark emote?",
 
-  // 7. Dodging & Smurfing
   "Dodged bad enemy picks?",
   "Smurfed to stomp low elo?",
   "Dodged 3+ queues in a row?",
   "Made smurfs for one-tricks?",
   "Boosted a friend?",
 
-  // 8. Post-Game Abuse
   "Reported whole team after loss?",
   "Typed 'uninstall all' in lobby?",
   "Mass-reported one player?",
   "Left negative OP.GG review?",
   "Blocked everyone post-tilt?",
 
-  // 9. Voice Chat Toxicity
   "Yelled slurs in VC?",
   "Ragebaited teammates?",
   "Mic-spammed music?",
   "Threatened IRL?",
   "Insulted accents?",
 
-  // 10. Slurs & Extreme Hate
   "Used racial slurs?",
   "Dropped homophobic slurs?",
   "Said 'kys' or suicide bait?",
