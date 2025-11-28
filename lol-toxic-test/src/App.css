@@ -72,3 +72,14 @@ h1 {
 .refresh-btn:hover {
   background-color: #e6b037;
 }
+
+.result-img {
+  margin-top: 20px;
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}

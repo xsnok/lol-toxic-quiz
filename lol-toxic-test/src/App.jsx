@@ -1,5 +1,10 @@
-import React, { useState } from "react";
-import "./App.css"; // Import CSS file
+import { useState } from "react";
+import "./App.css";
+import img1 from "./assets/1.jpg";
+import img2 from "./assets/2.png";
+import img3 from "./assets/3.jpg";
+import img4 from "./assets/4.jpg";
+import img5 from "./assets/5.jpg";
 
 const questions = [
   // 1. Ping Spam
@@ -60,10 +65,10 @@ const questions = [
 
   // 9. Voice Chat Toxicity
   "Yelled slurs in VC?",
-  "Rage-screamed at teammates?",
+  "Ragebaited teammates?",
   "Mic-spammed music?",
   "Threatened IRL?",
-  "Called out accents/race?",
+  "Insulted accents?",
 
   // 10. Slurs & Extreme Hate
   "Used racial slurs?",
@@ -74,30 +79,14 @@ const questions = [
 ];
 
 const results = [
-  {
-    max: 5,
-    title: "Pure Support Main – Saint Level",
-    img: "https://i.imgur.com/yzg1d7H.png",
-  },
-  {
-    max: 15,
-    title: "Slightly Toxic – Yasuo Player Energy",
-    img: "https://i.imgur.com/O9pIv6t.png",
-  },
-  {
-    max: 30,
-    title: "Problematic – Rengar One-Trick Vibes",
-    img: "https://i.imgur.com/7s6fLwJ.png",
-  },
-  {
-    max: 45,
-    title: "Extremely Toxic – Classic LoL Player",
-    img: "https://i.imgur.com/3h5n4bY.png",
-  },
+  { max: 5, title: "Pure Support Main – Saint Level", img: img1 },
+  { max: 15, title: "Slightly Toxic – Yasuo Player Energy", img: img2 },
+  { max: 25, title: "Problematic – Rengar One-Trick Vibes", img: img3 },
+  { max: 35, title: "Extremely Toxic – Classic LoL Player", img: img4 },
   {
     max: 50,
     title: "PERMA-BANNED ENERGY – You Are The Reason Riot Made /muteall",
-    img: "https://i.imgur.com/3h5n4bY.png",
+    img: img5,
   },
 ];
 
@@ -147,7 +136,7 @@ export default function App() {
             Your Toxicity Score: {score} / {questions.length}
           </h2>
           <h2>{result.title}</h2>
-          <img src={result.img} alt="Result" />
+          <img className="result-img" src={result.img} alt="Result" />
           <button
             className="refresh-btn"
             onClick={() => window.location.reload()}
